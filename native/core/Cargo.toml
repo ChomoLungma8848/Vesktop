@@ -1,0 +1,13 @@
+[package]
+name = "finch-core"
+description = "App state + typed event bus — the seam shared by UI and plugins (Phase 2)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+finch-protocol = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

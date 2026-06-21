@@ -1,0 +1,24 @@
+[package]
+name = "finch-ui"
+description = "GTK4 + libadwaita views (Phase 3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+finch-core = { workspace = true }
+tracing = { workspace = true }
+
+# NOTE: the GTK4 stack is intentionally NOT yet wired in. It requires the
+# system `gtk4` / `libadwaita` dev libraries, which the Nix dev shell (flake.nix)
+# provides. When Phase 3 starts, add under a `gtk` feature so headless CI
+# (which has no GTK) keeps building the rest of the workspace:
+#
+#   [features]
+#   gtk = ["dep:gtk4", "dep:libadwaita"]
+#
+#   [dependencies]
+#   gtk4 = { version = "0.9", package = "gtk4", optional = true }
+#   libadwaita = { version = "0.7", optional = true }

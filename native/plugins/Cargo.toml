@@ -1,0 +1,16 @@
+[package]
+name = "finch-plugins"
+description = "Plugin host: events + actions + UI extension slots (Phase 5)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+finch-core = { workspace = true }
+tracing = { workspace = true }
+
+# NOTE: the WASM runtime is chosen in Phase 5 — `extism` for a quick start, or
+# `wasmtime` + WIT for a clean ABI; optionally `mlua` for a Lua hack layer.
+# Deferred so Phase 0–2 stay lean.

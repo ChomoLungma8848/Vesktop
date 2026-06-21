@@ -1,0 +1,70 @@
+# Native Rust / Wayland-first Discord client — "Plan B" workspace.
+#
+# Codename: `finch` (small, light, text-first). Rename freely: the crate
+# directories (protocol/store/core/ui/plugins/app) follow the roadmap, and the
+# `finch-` package prefix maps cleanly onto home-manager `programs.finch.*`.
+[workspace]
+resolver = "2"
+members = ["protocol", "store", "core", "ui", "plugins", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ChomoLungma8848/Vesktop"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "time",
+    "sync",
+    "net",
+    "io-util",
+    "signal",
+] }
+futures-util = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Networking
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "json",
+    "gzip",
+] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots"] }
+
+# Discord models — reuse twilight's snowflake / model types (bot-shaped, so
+# user-account-specific payloads are parsed with our own lean structs).
+twilight-model = "0.16"
+
+# zlib-stream gateway decompression (pure-Rust backend, no system zlib needed)
+flate2 = "1"
+
+# Storage
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Errors / logging / misc
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+
+# Internal crates
+finch-protocol = { path = "protocol" }
+finch-store = { path = "store" }
+finch-core = { path = "core" }
+finch-plugins = { path = "plugins" }
+
+[profile.release]
+# Memory discipline starts at the build: small, fast binary.
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

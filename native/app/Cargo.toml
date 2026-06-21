@@ -1,0 +1,20 @@
+[package]
+name = "finch-app"
+description = "Binary that binds the layers together. Phase 1: headless protocol PoC."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "finch-poc"
+path = "src/poc.rs"
+
+[dependencies]
+finch-protocol = { workspace = true }
+finch-core = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
